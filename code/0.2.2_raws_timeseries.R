@@ -9,7 +9,7 @@ names(all.raws)
 # load fire data
 
 
-unit.hist <- read.csv("data/Rxb_unit_history_092126.csv", header=T, stringsAsFactors = F)
+unit.hist <- read.csv("data/Rxb_unit_history_120426.csv", header=T, stringsAsFactors = F)
 
 unit.hist <- unit.hist %>% 
   mutate(keep. = trimws(keep.),
@@ -91,6 +91,7 @@ raws.burn.ts <- raws.daily %>%
                      burn.date = date.clean,
                      date_confirm,
                      burn_entry,
+                     ignit_grp,
                      RAWS_station),
             relationship = "many-to-many",
             by = c("station" = "RAWS_station")) %>%
@@ -115,6 +116,7 @@ raws.burn.ts <- raws.daily %>%
             days_since_precip_025 = first(days_since_precip_025),
             burn.date = first(burn.date),
             burn_entry = first(burn_entry),
+            ignit_grp = first(ignit_grp),
             fire_name = first(Fire_name),
             .groups = "drop") %>% 
   # attach pre-computed long-term MAP for each station
@@ -184,5 +186,5 @@ final.weather <- raws.burn.ts %>%
   left_join(raws.burn.trends)
 
 write.csv(final.weather,
-          "data/fire_weather_summaries/fireweather_summary_RxAllEntries_110226.csv",
+          "data/fire_weather_summaries/fireweather_summary_RxAllEntries_120426.csv",
           row.names = F)

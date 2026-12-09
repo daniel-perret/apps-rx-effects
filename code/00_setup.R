@@ -25,3 +25,4 @@ options(scipen = 9999)
 
 terraOptions(memfrac = 0.85,
              memmax = 42)
+
