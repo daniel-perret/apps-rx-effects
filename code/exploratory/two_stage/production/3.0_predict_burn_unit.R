@@ -109,46 +109,49 @@ predict_burn_unit <- function(
   )
 }
 
-# ---- example (not run when sourced) ----
+# ---- example ----
 
-if (FALSE) {
-  fit     <- load_production_models()
-  rasters <- load_rasters()
-  
-  # Any unit polygon works; here, one existing unit's footprint as a stand-in
-  unit <- read_sf("data/burn_polygons/rx_canopy_all_entries.gpkg") %>%
-    filter(burn_name == "Bald Mtn 4", burn_entry == 1)
-  
-  result <- predict_burn_unit(
-    unit_poly = unit,
-    burn_date = as.Date("2027-06-10"),
-    ignit_grp = "hand",
-    weather = list(X10HrFM = 25, 
-                   days_since_precip = 1, 
-                   daily_mean_temp_aft = 40,
-                   daily_meanRH_aft = 70, 
-                   KBDI = 15),
-    rasters = rasters,
-    fit = fit
-  )
-  
-  result$expected
-  plot(result$raster[["predicted"]])
-  
-  # A later burn of the same unit, seeded with the first burn's predicted map
-  result2 <- predict_burn_unit(
-    unit_poly = unit,
-    burn_date = as.Date("2031-04-10"),
-    ignit_grp = "hand",
-    weather = list(X10HrFM = 9, 
-                   days_since_precip = 4, 
-                   daily_mean_temp_aft = 18,
-                   daily_meanRH_aft = 35, 
-                   KBDI = 150),
-    rasters = rasters,
-    fit = fit,
-    burn_entry = 2,
-    yrs_since_burn = 4,
-    prior_state = result$raster[["predicted"]]
-  )
-}
+fit     <- load_production_models()
+rasters <- load_rasters()
+
+# Any unit polygon works; here, one existing unit's footprint as a stand-in
+unit <- read_sf("data/burn_polygons/rx_canopy_all_entries.gpkg") %>%
+  filter(burn_name == "Bald Mtn 4", burn_entry == 1)
+
+result <- predict_burn_unit(
+  unit_poly = unit,
+  burn_date = as.Date("2027-07-10"),
+  ignit_grp = "hand",
+  weather = list(X10HrFM = 2,
+                 days_since_precip = 10,
+                 daily_mean_temp_aft = 90,
+                 daily_meanRH_aft = 5,
+                 KBDI = 250),
+  rasters = rasters,
+  fit = fit
+)
+
+result$expected
+plot(result$raster)
+
+# A later burn of the same unit, seeded with the first burn's predicted map
+result2 <- predict_burn_unit(
+  unit_poly = unit,
+  burn_date = as.Date("2031-04-10"),
+  ignit_grp = "hand",
+  weather = list(X10HrFM = 9,
+                 days_since_precip = 4,
+                 daily_mean_temp_aft = 18,
+                 daily_meanRH_aft = 35,
+                 KBDI = 150),
+  rasters = rasters,
+  fit = fit,
+  burn_entry = 2,
+  yrs_since_burn = 4,
+  prior_state = result$raster[["predicted"]]
+)
+
+
+
+result2$expected
+plot(result2$raster$predicted)

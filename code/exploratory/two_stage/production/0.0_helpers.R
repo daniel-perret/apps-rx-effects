@@ -52,8 +52,7 @@ load_rasters <- function(
     terrain = terrain,   # layers chili, tpi, slp.dg, elev (30 m, EPSG:4326)
     ndvi    = rast(file.path(data_dir, "winter_NDVI/NDVI_bins_mosaic.tif")),   # layers y_YYYY
     canopy  = rast(file.path(data_dir, "RAP/TreeCover_mosaic.tif")),           # layers YYYY_TRE_YYYY
-    ecozone = rast(file.path(data_dir, "ecozones/merged_ecozones.tif")) %>%
-      terra::project(terrain, method = "near")
+    ecozone = rast(file.path(data_dir, "ecozones/final_ecozones.tif"))
   )
 }
 
